@@ -585,8 +585,8 @@ function arm(sx,sy,hx,hy,bend,pal,lw,k,hand){
  circ(ex,ey,0.05*k,pal.armor2,pal.armorSh,pal,lw*0.8);
  if(hand)circ(hx,hy,0.055*k,pal.glove,null,pal,lw*0.8);
 }
-function drawSword(F,hx,hy,a,k,pal,lw,prevA,charged){
- const dx=Math.cos(a),dy=Math.sin(a),px=-dy,py=dx,L=0.98*k;
+function drawSword(F,hx,hy,a,k,pal,lw,prevA,charged,fs){
+ const dx=Math.cos(a),dy=Math.sin(a),px=-dy,py=dx,L=0.98*k*(fs||1);
  const tipx=hx+dx*(L+0.1*k),tipy=hy+dy*(L+0.1*k);
  if(!pal.mono&&prevA!==undefined){
   ctx.globalCompositeOperation='lighter';const R=L+0.1*k;
@@ -661,6 +661,9 @@ function drawFighter(F,pal,alpha,px,pz){
   }
   ctx.strokeStyle=pal.ink;ctx.lineWidth=lw;ctx.stroke(cp);
  }
+ let swordFront=true;
+ if(back){const A=F.atk;if(F.state==='atk'&&A){const e=A.wind+A.act+A.rec*0.55;swordFront=!(F.t>=A.wind*0.75&&F.t<e);}else if(F.state==='ult')swordFront=false;}
+ if(!swordFront)swordArm();
  if(!back)cape(true);
  // ---- bacaklar
  for(const sd of [-1,1]){
@@ -732,14 +735,24 @@ function drawFighter(F,pal,alpha,px,pz){
   }
  }
  // ---- kılıç kolu + kılıç
- let a=swordAng(F);if(!back)a=Math.PI-a;
- let prevA;if(F.state==='atk'&&F.atk&&F.t>=F.atk.wind&&F.t<F.atk.wind+F.atk.act+0.04){prevA=swordAng(F,Math.max(F.atk.wind,F.t-0.09));if(!back)prevA=Math.PI-prevA;}
- else if(F.state==='ult'){prevA=a+0.9*(back?1:-1);}
- const sx=hs*0.27*k+tw,sy=shY+0.06*k,hx2=sx+Math.cos(a)*0.5*k,hy2=sy+Math.sin(a)*0.5*k;
- const charged=(F.isP&&F.counterWin>0)||F.state==='ult'||F.state==='ultwind'||(F.state==='atk'&&F.atk&&F.t<F.atk.wind&&!F.isP);
- arm(sx,sy,hx2,hy2,-hs,pal,lw,k,false);
- drawSword(F,hx2,hy2,a,k,pal,lw,prevA,charged);
- circ(hx2,hy2,0.058*k,pal.glove,pal.armorSh,pal,lw*0.8);
+ // Arkadan görülen karakter rakibine doğru savurduğunda kılıç gövdenin ÖNÜNDEDİR (kameradan uzak):
+ // gövdenin arkasında kalacak şekilde önce çizilir. Yatay savuruşta el göğüs hizasında gezer,
+ // ileri bakan bıçak kısalır (perspektif).
+ function swordArm(){
+  let a=swordAng(F);if(!back)a=Math.PI-a;
+  let prevA;if(F.state==='atk'&&F.atk&&F.t>=F.atk.wind&&F.t<F.atk.wind+F.atk.act+0.04){prevA=swordAng(F,Math.max(F.atk.wind,F.t-0.09));if(!back)prevA=Math.PI-prevA;}
+  else if(F.state==='ult'){prevA=a+0.9*(back?1:-1);}
+  const flat=(F.state==='atk'&&F.atk&&(F.atk.swing==='h'||F.atk.swing==='hr'))||F.state==='ult';
+  const sx=hs*0.27*k+tw,sy=shY+0.06*k;
+  let hx2,hy2,fs=1;
+  if(flat){hx2=sx*0.35+Math.cos(a)*0.5*k;hy2=sy+0.12*k+Math.sin(a)*0.5*k*0.35;fs=0.55+0.45*Math.abs(Math.cos(a));}
+  else{hx2=sx+Math.cos(a)*0.5*k;hy2=sy+Math.sin(a)*0.5*k;}
+  const charged=(F.isP&&F.counterWin>0)||F.state==='ult'||F.state==='ultwind'||(F.state==='atk'&&F.atk&&F.t<F.atk.wind&&!F.isP);
+  arm(sx,sy,hx2,hy2,-hs,pal,lw,k,false);
+  drawSword(F,hx2,hy2,a,k,pal,lw,prevA,charged,fs);
+  circ(hx2,hy2,0.058*k,pal.glove,pal.armorSh,pal,lw*0.8);
+ }
+ if(swordFront)swordArm();
  ctx.restore();
 }
 function drawUltWind(){
@@ -763,10 +776,10 @@ function drawTelegraph(){
  const sc=1+0.25*Math.sin(G.time*30);ctx.font='900 '+Math.round(0.42*k*sc)+'px '+UIF;ctx.textAlign='center';ctx.lineWidth=4;ctx.strokeStyle='#000';
  const txt=heavy?'!!':'!';ctx.strokeText(txt,p.x,p.y-2.05*k);ctx.fillStyle=brk?'#c58cff':heavy?'#ffae3a':'#ff4a3a';ctx.fillText(txt,p.x,p.y-2.05*k);
 }
-function drawTrails(mono){
+function drawTrails(mono,only){
  ctx.globalCompositeOperation=mono?'source-over':'lighter';
  for(const tr of G.trails){
-  const F=tr.F;const p=proj(F.x,0,F.z);if(!p)continue;const k=p.s;const u=tr.t/tr.life,al=1-u;const hs=F.isP?1:-1;
+  const F=tr.F;if(only&&F!==only)continue;const p=proj(F.x,0,F.z);if(!p)continue;const k=p.s;const u=tr.t/tr.life,al=1-u;const hs=F.isP?1:-1;
   ctx.save();ctx.translate(p.x,p.y-(tr.swing==='v'?1.0:1.15)*k);ctx.scale(hs,1);
   if(tr.swing==='d')ctx.rotate(-0.55);if(tr.rot)ctx.rotate(tr.rot);
   const big=(tr.lvl>=3?1.2:1)*(1+u*0.12);let rx,ry,a0,a1,cx=0;
@@ -982,8 +995,9 @@ function render(rdt){
  for(const F of [P,B])if(F.state==='parry'&&F.t<=T.parry.window){const p=proj(F.x,0,F.z);if(p){const k=p.s;ctx.globalCompositeOperation='lighter';ctx.strokeStyle='rgba(255,215,106,.9)';ctx.lineWidth=Math.max(2,0.07*k);ctx.beginPath();ctx.ellipse(p.x,p.y-1.0*k,0.7*k,1.0*k,0,0,7);ctx.stroke();ctx.globalCompositeOperation='source-over';}}
  for(const g of G.ghosts){const F=g.isP?P:B;drawFighter(F,GHOST,0.32*(1-g.t/g.life),g.x,g.z);}
  const list=[P,B].map(F=>{const rx=F.x-cam.px,rz=F.z-cam.pz;return {F,d:rx*cam.fx+rz*cam.fz};}).sort((a,b)=>b.d-a.d);
- for(const o of list)drawFighter(o.F,o.F.flash>0?FLASH:o.F.pal,1);
- drawTrails(false);drawParts();drawLines();drawNums();
+ // arkadan görülen oyuncunun kılıç izi gövdesinin önünde (kameradan uzakta) kalır: gövdeden önce çizilir
+ for(const o of list){if(o.F.isP)drawTrails(false,o.F);drawFighter(o.F,o.F.flash>0?FLASH:o.F.pal,1);if(!o.F.isP)drawTrails(false,o.F);}
+drawParts();drawLines();drawNums();
  if(G.impactT>0){ctx.fillStyle='rgba(0,0,0,.9)';ctx.fillRect(0,0,W,H);for(const o of list)drawFighter(o.F,WHITE,1);drawTrails(true);}
  if(G.cineT>0){const CF=G.cineF||P;const p=proj(CF.x,1.2,CF.z);if(p){ctx.globalCompositeOperation='lighter';ctx.strokeStyle='rgba(255,200,90,.35)';ctx.lineWidth=2;for(let i=0;i<36;i++){const a=i/36*Math.PI*2+G.time*0.5;const r0=60+Math.random()*40,r1=Math.max(W,H);ctx.beginPath();ctx.moveTo(p.x+Math.cos(a)*r0,p.y+Math.sin(a)*r0);ctx.lineTo(p.x+Math.cos(a)*r1,p.y+Math.sin(a)*r1);ctx.stroke();}ctx.globalCompositeOperation='source-over';drawFighter(CF,CF.pal,1);}
   ctx.textAlign='center';ctx.font='900 '+Math.round(Math.min(48,W*0.08))+'px '+UIF;ctx.lineWidth=7;ctx.strokeStyle='#000';const UN=CF.isP?'GÖK KESİĞİ':'KARANLIK KESİK';ctx.strokeText(UN,W/2,H*0.3);ctx.fillStyle=CF.isP?'#ffd76a':'#ff6a4a';ctx.fillText(UN,W/2,H*0.3);}
