@@ -28,8 +28,8 @@ Tek dosyalık sürüm (paylaşmak için): `python3 tools/build_single.py` → `d
 | Dokunmatik | Klavye | Ne yapar |
 |---|---|---|
 | Sol yarı | WASD / oklar | Hareket (dinamik joystick) |
-| SALDIR (dokun) | J | 3'lü kombo, art arda dokun |
-| SALDIR (basılı tut) | K | Ağır saldırı: dar açı, sert |
+| SALDIR (dokun) | J | Anında hafif saldırı; art arda dokun: 3'lü kombo |
+| SALDIR (basılı tut) | K | Hafif saldırının ardından ağır saldırı: dar açı, sert, yere serer |
 | KALKAN | E | Kalkan Darbesi: savunmayı ve savuşturmayı kırar, sersemletir (6 sn bekleme) |
 | KAÇ | Boşluk / L | Kaçış (3 hak, 1,5 sn'de bir dolar) |
 | SAVUŞ | O | Savuşturma (parry) |
@@ -45,11 +45,16 @@ Tek dosyalık sürüm (paylaşmak için): `python3 tools/build_single.py` → `d
 - **Karşı saldırı:** +%25 hasar, en az 18 kare hitstop.
 - **Girdi tamponu:** 150 ms.
 - **Geri dönüş:** can %25 altındayken ulti 1,3 kat hızlı dolar (hasar artışı yok).
-- **Kılıç çarpışması:** iki saldırı aynı anda buluşursa hasar olmaz, ikisi de geri seker; hafif saldırı ağıra çarparsa daha uzun sendeler.
+- **Kılıç çarpışması:** rakip hazırlanırken erken vurursan *karşı saldırı*, tam vuruş anına (son 150 ms) denk getirirsen *çarpışma*: hasar yok, ikisi de geri seker. Bot bazen senin saldırına karşılık verir ve çarpışmadan sonra tekrar saldırır. 1,4 sn içinde 3 çarpışma = **KILIÇ FIRTINASI** (ağır çekim, ikisine ulti).
 - **Yön takibi ve isabet açısı:** karakterler rakibe anında dönmez; saldırı başlayınca dönüş yavaşlar. Yatay savuruş geniş, dikey/ağır saldırı dar açılıdır: yana kayarak ıskalatılabilir ("yandan sıyrıldın"). Iskalanan saldırının toparlanması uzar.
 - **Taş-kağıt-makas:** saldırı → savuşturmaya yenilir; savuşturma → Kalkan Darbesi'ne yenilir; Kalkan Darbesi → hazırlığında vurulursa karşı saldırı yer.
 - **Bot:** bazen savuşturur, Kalkan Darbesi ve ulti kullanır (mor uyarı = savuşturulamaz).
 - **Ulti kaçışı:** ulti 0,45 sn hazırlıkla başlar; vurmadan en fazla 130 ms önce kaçan kurtulur, kullanan 1,3 sn sendeler. Bot senin ultinden %15 olasılıkla kaçar.
+- **Yere düşme:** ağır vuruşlar rakibi yere serer; kalkarken kısa yenilmezlik.
+- **Vuruş etkisi:** karşı saldırıda kamera yakınlaşması, ağır vuruş ve karşı saldırıda anime hız çizgileri, kaçış ve atılmada toz, büyük anlarda seyirci sesi.
+- **Raund süresi:** 60 sn. Son 10 saniyede hareket 2 kat, saldırı/kaçış 1,4 kat hızlanır (`TUNING.round`). Süre biterse canı fazla olan kazanır, eşitse berabere.
+- **Müzik:** davul ritmi; can %25 altı / son raund / son 10 saniyede tempo artar.
+- **Zorluk:** Kolay / Normal / Zor (`TUNING.difficulty`): bot hazırlık süresi, tepki olasılıkları, karar hızı, hasar.
 - **Bitiriş sahnesi:** son raundda alçak kamera, ağır çekim, sinema şeritleri, ZAFER.
 
 ## Değer ayarlama (tuning)

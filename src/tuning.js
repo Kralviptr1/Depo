@@ -37,12 +37,18 @@ const TUNING = {
 
   // ---- Kılıç çarpışması ----
   // İki saldırı aynı anda buluşursa kılıçlar çarpışır, hasar olmaz.
+  // Kural: rakip hazırlanırken erken vurursan KARŞI SALDIRI, tam vuruş anına
+  // denk getirirsen (son windGrace saniyesi) ÇARPIŞMA.
   clash: {
-    windGrace: 0.06,       // rakibin vuruşuna bu kadar kala gelen saldırı da çarpışır
+    windGrace: 0.15,
     hitstop: 10,
-    push: 4,
-    evenStagger: 0.3,      // eşit ağırlıkta ikisi de bu kadar sendeler
-    loserStagger: 0.6      // hafif saldırı ağıra çarparsa daha uzun sendeler
+    push: 3.5,
+    evenStagger: 0.25,     // eşit ağırlıkta ikisi de bu kadar sendeler
+    loserStagger: 0.5,     // hafif saldırı ağıra çarparsa daha uzun sendeler
+    streakWindow: 1.4,     // bu süre içinde gelen çarpışmalar seri sayılır
+    finaleAt: 3,           // seri bu sayıya ulaşınca "KILIÇ FIRTINASI"
+    finalePush: 9,
+    finaleUlt: 12
   },
 
   // ---- Yetenek: Kalkan Darbesi (Savaşçı Skill 1) ----
@@ -55,6 +61,10 @@ const TUNING = {
     maxHitstop: 20,        // 20 kareyi aşan donma hata gibi hissettirir
     flashTime: 2 / 60,     // vurulan karakterin beyaz parlama süresi (2 kare)
     impactFrame: 0.06,     // ağır vuruşta siyah-beyaz "darbe karesi" süresi
+    downTime: 0.9,         // ağır vuruşla yere düşen karakterin kalkma süresi
+    wakeInv: 0.35,         // kalkarken kısa yenilmezlik
+    camKickCounter: 0.12,  // karşı saldırıda kamera yakınlaşması (oran)
+    camKickHeavy: 0.06,
     shakePerLevel: 5,
     vibratePerLevel: 12
   },
@@ -117,6 +127,8 @@ const TUNING = {
     dodgeOnHeavy: 0.38,
     dodgeOnLight: 0.15,
     parryChance: 0.12,     // senin saldırını savuşturmayı deneme olasılığı
+    answerChance: 0.3,     // senin saldırına kendi saldırısıyla karşılık verme (çarpışma)
+    reattackChance: 0.55,  // çarpışmadan sonra hemen tekrar saldırma
     skillChance: 0.14,
     skillCd: 7
   },
@@ -131,6 +143,24 @@ const TUNING = {
     range: 7.5,
     botEvadeChance: 0.15,  // botun senin ultinden kaçma olasılığı (nadiren)
     botUseChance: 0.5
+  },
+
+  // ---- Zorluk (bot çarpanları) ----
+  // wind: bot saldırı hazırlığı süresi, react: tepki olasılıkları, think: karar aralığı, dmg: bot hasarı
+  difficulty: {
+    easy:   { wind: 1.25, react: 0.5, think: 1.4, dmg: 0.8 },
+    normal: { wind: 1,    react: 1,   think: 1,   dmg: 1 },
+    hard:   { wind: 0.85, react: 1.6, think: 0.7, dmg: 1.15 }
+  },
+
+  // ---- Raund süresi ve son saniyeler ----
+  // Son frenzyAt saniyede karakterler hızlanır. Saldırı hızı hareket kadar
+  // artırılmaz: botun uyarısı insan tepki süresinin altına düşmesin diye.
+  round: {
+    time: 60,
+    frenzyAt: 10,
+    moveMult: 2,           // hareket hızı çarpanı
+    actionMult: 1.4        // saldırı / kaçış / toparlanma hızı çarpanı
   },
 
   // ---- Bitiriş sahnesi ----

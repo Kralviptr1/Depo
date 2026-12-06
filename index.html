@@ -26,18 +26,10 @@
  <div class="card">
   <h1>WARRIORSARENA</h1>
   <h2>DÖVÜŞ HİSSİ PROTOTİPİ · BOTA KARŞI</h2>
-  <ul>
-   <li>Sol taraf: <b>joystick</b> (başparmağını nereye koyarsan orada çıkar)</li>
-   <li><b>SALDIR</b>: art arda dokun, 3'lü kombo · <b>basılı tut</b>: ağır saldırı (dar ama sert, yana kayarak kaçılabilir)</li>
-   <li><b>KALKAN</b>: Kalkan Darbesi. Savunmayı ve savuşturmayı kırar, rakibi sersemletir. 6 sn bekleme</li>
-   <li>Bot <span style="color:#ff6a5a">kırmızı parlarsa</span> saldırı geliyor. Vurmadan hemen önce <b>KAÇ</b>: <b>mükemmel kaçış</b>, zaman yavaşlar. Biraz erken basarsan <b>kıl payı</b> kurtulursun</li>
-   <li><b>SAVUŞ</b>: kılıç tam inerken bas, saldırıyı geri sektir. Boşa basarsan bir an savunmasız kalırsın</li>
-   <li>Mükemmel kaçış ve savuşturmadan sonraki ilk vuruşun <b>KARŞI SALDIRI</b> olur</li>
-   <li>İkiniz aynı anda vurursanız <b>kılıçlar çarpışır</b>. Bot da savuşturabilir; <span style="color:#c58cff">mor</span> uyarı = kalkan darbesi, savuşturulamaz, kaç</li>
-   <li>Durmadan saldırırsan bot <b style="color:#ffd76a">SAVUNMA</b>'ya geçer. Altın halkayı görünce vurma</li>
-   <li>ULTİ dolunca bas. Ultiden de kaçılabilir: vurmadan hemen önce KAÇ (çok dar zaman). 2 raund alan kazanır. ⚙ ayarlar</li>
-  </ul>
+  <p class="lead">Bot <span style="color:#ff6a5a">kırmızı parlarsa</span> saldırı geliyor: tam vurmadan önce <b>KAÇ</b> ya da <b>SAVUŞ</b>, sonra karşı saldırıya geç.</p>
+  <div class="dwrap"><span>Zorluk</span><div class="seg" id="diffSel"></div></div>
   <div><button class="go" id="goBtn">BAŞLA</button></div>
+  <div><button class="go2 help" id="helpBtn">NASIL OYNANIR</button></div>
   <div class="note" id="orient">Telefonu yatay tutarsan daha iyi görünür. Ses açık olsun.</div>
  </div>
 </div>
@@ -46,6 +38,24 @@
   <h1 id="endTitle">ZAFER</h1>
   <div class="stats" id="endStats"></div>
   <button class="go" id="againBtn">TEKRAR</button>
+ </div>
+</div>
+<div class="ov hidden" id="help">
+ <div class="card set">
+  <h1>NASIL OYNANIR</h1>
+  <ul class="helpl">
+   <li>Sol taraf: <b>joystick</b> (başparmağını nereye koyarsan orada çıkar)</li>
+   <li><b>SALDIR</b>: art arda dokun, 3'lü kombo · <b>basılı tut</b>: ağır saldırı (dar ama sert, yana kayarak kaçılabilir)</li>
+   <li><b>KALKAN</b>: Kalkan Darbesi. Savunmayı ve savuşturmayı kırar, rakibi sersemletir. 6 sn bekleme</li>
+   <li>Bot <span style="color:#ff6a5a">kırmızı parlarsa</span> saldırı geliyor. Vurmadan hemen önce <b>KAÇ</b>: <b>mükemmel kaçış</b>, zaman yavaşlar. Biraz erken basarsan <b>kıl payı</b> kurtulursun</li>
+   <li><b>SAVUŞ</b>: kılıç tam inerken bas, saldırıyı geri sektir. Boşa basarsan bir an savunmasız kalırsın</li>
+   <li>Mükemmel kaçış ve savuşturmadan sonraki ilk vuruşun <b>KARŞI SALDIRI</b> olur</li>
+   <li>İkiniz aynı anda vurursanız <b>kılıçlar çarpışır</b>. Bot da savuşturabilir; <span style="color:#c58cff">mor</span> uyarı = kalkan darbesi, savuşturulamaz, kaç</li>
+   <li>Durmadan saldırırsan bot <b style="color:#ffd76a">SAVUNMA</b>'ya geçer. Altın halkayı görünce vurma</li>
+   <li>Raund 60 saniye. <b style="color:#ff9a3a">Son 10 saniyede</b> ikiniz de hızlanırsınız. Süre biterse canı fazla olan kazanır</li>
+   <li>ULTİ dolunca bas. Ultiden de kaçılabilir: vurmadan hemen önce KAÇ (çok dar zaman). 2 raund alan kazanır. ⚙ ayarlar</li>
+  </ul>
+  <div class="center"><button class="go" id="closeHelp">TAMAM</button></div>
  </div>
 </div>
 <div class="ov hidden" id="settings">
