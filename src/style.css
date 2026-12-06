@@ -51,3 +51,35 @@ body.cine .btn,body.cine #gear{opacity:0;pointer-events:none;transition:opacity 
 .helpl{display:block!important;text-align:left}
 .ov .card{max-height:100%;overflow-y:auto}
 @media (max-height:420px){.card h1{font-size:26px}.card h2{margin-bottom:8px}.lead{margin-bottom:10px;font-size:13px}.go{padding:11px 34px}.note{margin-top:8px}}
+/* ---- görünüm v2: ikonlu butonlar, yazı tipleri, menüler ---- */
+html,body{font-family:"Rajdhani",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.btn{font-family:"Rajdhani",system-ui,sans-serif;font-weight:700;letter-spacing:1px;font-size:11px;gap:1px;
+ background:radial-gradient(circle at 50% 30%,rgba(70,60,80,.55),rgba(14,10,18,.72) 70%);
+ border:2px solid rgba(230,180,80,.55);box-shadow:0 3px 12px rgba(0,0,0,.7),inset 0 0 0 3px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.12);
+ -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);transition:transform .06s,border-color .15s,opacity .2s}
+.btn svg{width:42%;height:42%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 1px #000)}
+.btn span{line-height:1}
+.btn small{font-size:9px;font-weight:600;opacity:.75;letter-spacing:.5px}
+#atk{font-size:13px;color:#ffe9c2;border-color:rgba(255,190,90,.8);background:radial-gradient(circle at 50% 30%,rgba(140,70,40,.6),rgba(30,12,10,.78) 70%)}
+#atk svg{width:40%;height:40%;stroke-width:2.2}
+#dodge{color:#d8f4ff;border-color:rgba(127,220,255,.8);background:radial-gradient(circle at 50% 30%,rgba(50,90,120,.55),rgba(8,16,24,.75) 70%)}
+#parry{color:#fff0c4;border-color:rgba(255,215,106,.8)}
+#skill{color:#ecdcff;border-color:rgba(197,140,255,.8);background:radial-gradient(circle at 50% 30%,rgba(90,60,130,.55),rgba(16,10,24,.75) 70%)}
+#ult{color:#fff0c4}
+#ult svg{width:36%;height:36%}
+#ult.ready svg{fill:rgba(255,215,106,.6)}
+.btn.on{transform:scale(.9);border-color:#fff;filter:brightness(1.3)}
+#gear{font-size:16px;background:rgba(10,6,14,.7)}
+.ov{background:radial-gradient(ellipse at 50% 35%,rgba(90,40,30,.55),rgba(14,8,14,.92) 60%,rgba(4,3,6,.98))}
+.card h1{font-family:"Cinzel",Georgia,serif;font-weight:900;letter-spacing:4px;background:linear-gradient(#fff6d8,#f0c05a 45%,#9c6d22);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 0 #000) drop-shadow(0 0 16px rgba(230,170,60,.35))}
+.card h2{font-weight:700;letter-spacing:3px;color:#d9c9a8}
+.crest{width:58px;height:58px;margin:0 auto 4px}
+.crest svg{width:100%;height:100%;fill:rgba(40,20,20,.8);stroke:#e6b450;stroke-width:2.5;filter:drop-shadow(0 0 10px rgba(230,170,60,.45))}
+.crest .sw{fill:none;stroke:#f3e7c9;stroke-width:3;stroke-linecap:round}
+.go{font-family:"Rajdhani",system-ui,sans-serif;font-weight:700;font-size:20px;letter-spacing:4px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);border-radius:0;padding:12px 46px;background:linear-gradient(#ffe8a0,#e6a93a 55%,#b9781e);box-shadow:none;filter:drop-shadow(0 4px 12px rgba(230,170,60,.45))}
+.go:active{transform:scale(.97)}
+.go2{font-family:"Rajdhani",system-ui,sans-serif;font-weight:700;letter-spacing:1px}
+.seg button{font-family:"Rajdhani",system-ui,sans-serif;font-weight:700;font-size:13.5px;letter-spacing:.5px}
+.stats{font-size:15px;font-weight:600}
+.card ul{font-size:14.5px;font-weight:600}
+@media (max-height:420px){.crest{width:40px;height:40px;margin-bottom:0}}

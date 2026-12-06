@@ -66,11 +66,24 @@ kaçışın kaç ms önce basıldığı görünür. *Değerleri kopyala* bütün
 **Unity'ye geçiş:** `TUNING` nesnesi birebir bir ScriptableObject'e (`CombatTuning`) dönüşür.
 Süreler saniye, `hs` değerleri 60 FPS karesidir.
 
+## Görünüm
+
+- **Karakterler:** hücre gölgeli (cel-shading) çizim, mürekkep kontur; dirsek/diz eklemli kollar ve bacaklar,
+  omuzluklar, etek plakaları, kemer tokası, dalgalanan pelerin. Oyuncu: kızıl pelerin ve alın bandı;
+  bot: boynuzlu miğferli Kara Şövalye, parlayan gözler (saldırı hazırlığında güçlenir).
+- **Kılıç:** kabza, balçak, topuz, oluklu ve kenarı parlayan bıçak; vuruş anında savuruş izi (smear),
+  karşı saldırı ve ulti sırasında kılıç parlar.
+- **Vuruş anları:** yıldız patlaması, vurulanın üstünde kesik izi, çift katmanlı kıvılcımlar,
+  eğimli hasar sayıları (KARŞI / AĞIR etiketi). Kılıç izleri incelen hilal biçiminde süpürülür.
+- **Arena:** ortada sıcak ışık, meşalelerin altında ışık havuzları, havada süzülen toz, kenar karartması.
+- **Arayüz:** eğimli can çubukları ve isim plakaları, kalkan biçimli süre rozeti, ikonlu butonlar,
+  Cinzel (başlıklar) ve Rajdhani (arayüz) yazı tipleri; yazı tipi yüklenemezse sistem yazı tipi kullanılır.
+
 ## Performans
 
 - Ekran çözünürlüğü en fazla 2x.
 - **Otomatik grafik:** dövüş sırasında 3 saniye üst üste 48 FPS altı ölçülürse düşük grafiğe geçer
-  (1x çözünürlük, sade meşaleler, az seyirci).
+  (1x çözünürlük, sade meşaleler, az seyirci; karakter gölgeleri, ışık havuzları ve toz kapanır).
 - Uygulama arka plana alınınca oyun duraklar.
 
 ## Dosyalar

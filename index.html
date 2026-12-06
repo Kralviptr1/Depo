@@ -9,21 +9,25 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Rajdhani:wght@600;700&display=swap">
 <link rel="stylesheet" href="src/style.css">
 </head>
 <body>
 <canvas id="c"></canvas>
 
 <div id="stick"></div>
-<div class="btn" id="atk">SALDIR<small>kombo</small></div>
-<div class="btn" id="skill">KALKAN<small id="skillp">hazır</small></div>
-<div class="btn" id="dodge">KAÇ</div>
-<div class="btn" id="parry">SAVUŞ</div>
-<div class="btn" id="ult">ULTİ<small id="ultp">0%</small></div>
+<div class="btn" id="atk"><svg viewBox="0 0 24 24"><path d="M19 3l2 0 0 2-9.5 9.5-2-2z"/><path d="M7.5 12.5l4 4M5 15l4 4M6.5 17.5l-3 3"/></svg><span>SALDIR</span><small>basılı: ağır</small></div>
+<div class="btn" id="skill"><svg viewBox="0 0 24 24"><path d="M12 2.5l7.5 3v6c0 4.6-3.2 8.2-7.5 10-4.3-1.8-7.5-5.4-7.5-10v-6z"/><path d="M12 7v10M8 11h8"/></svg><span>KALKAN</span><small id="skillp">hazır</small></div>
+<div class="btn" id="dodge"><svg viewBox="0 0 24 24"><path d="M13 5l6 7-6 7"/><path d="M3 8h8M2 12h11M3 16h8"/></svg><span>KAÇ</span></div>
+<div class="btn" id="parry"><svg viewBox="0 0 24 24"><path d="M4 20L18 6M20 4l-2 2M6 15l3 3"/><path d="M20 20L6 6M4 4l2 2M18 15l-3 3"/></svg><span>SAVUŞ</span></div>
+<div class="btn" id="ult"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 6.6L21 9l-5.3 4.2L17.6 21 12 17l-5.6 4 1.9-7.8L3 9l6.6-.4z"/></svg><span>ULTİ</span><small id="ultp">0%</small></div>
 <button id="gear" aria-label="Ayarlar">⚙</button>
 
 <div class="ov" id="start">
  <div class="card">
+  <div class="crest"><svg viewBox="0 0 64 64"><path d="M32 4l22 9v16c0 14-9.5 24-22 31C19.5 53 10 43 10 29V13z"/><path class="sw" d="M20 46L44 18M44 46L20 18M18 44l4 4M46 44l-4 4"/></svg></div>
   <h1>WARRIORSARENA</h1>
   <h2>DÖVÜŞ HİSSİ PROTOTİPİ · BOTA KARŞI</h2>
   <p class="lead">Bot <span style="color:#ff6a5a">kırmızı parlarsa</span> saldırı geliyor: tam vurmadan önce <b>KAÇ</b> ya da <b>SAVUŞ</b>, sonra karşı saldırıya geç.</p>
