@@ -15,15 +15,38 @@ const TUNING = {
   // wind: hazırlık (rakibin görüp tepki verdiği an), act: aktif kareler,
   // rec: toparlanma (saldıranın savunmasız olduğu an).
   // hs: hitstop (kare), kb: geri itme, lunge: atılma hızı, lvl: vuruş ağırlığı (1-3)
+  // arc: isabet açısının yarısı (radyan). Yatay savuruş (h) geniş alanı süpürür;
+  // dikey (v) dardır, yana kayarak boşa çıkarılabilir.
+  // stun: vurulanı sersemletme süresi, guardBreak: savunmayı ve savuşturmayı kırar.
   attacks: {
-    p1: { wind: .07, act: .09, rec: .17, dmg: 6,  range: 1.95, kb: 1.6, hs: 5,  lvl: 1, lunge: 2.6, swing: 'h'  },
-    p2: { wind: .07, act: .09, rec: .19, dmg: 6,  range: 1.95, kb: 1.6, hs: 5,  lvl: 1, lunge: 2.6, swing: 'hr' },
-    p3: { wind: .11, act: .10, rec: .32, dmg: 11, range: 2.15, kb: 5.5, hs: 15, lvl: 2, lunge: 3.6, swing: 'd'  }, // kombo bitirici
-    ph: { wind: .30, act: .12, rec: .38, dmg: 18, range: 2.35, kb: 7.5, hs: 12, lvl: 3, lunge: 5,   swing: 'v'  }, // ağır
-    b1: { wind: .44, act: .10, rec: .38, dmg: 8,  range: 2.05, kb: 3,   hs: 6,  lvl: 1, lunge: 3.2, swing: 'h'  },
-    b2: { wind: .32, act: .10, rec: .48, dmg: 8,  range: 2.05, kb: 3,   hs: 6,  lvl: 1, lunge: 3.2, swing: 'hr' },
-    bh: { wind: .78, act: .14, rec: .62, dmg: 17, range: 2.7,  kb: 8,   hs: 12, lvl: 3, lunge: 7,   swing: 'v'  }
+    p1: { wind: .07, act: .09, rec: .17, dmg: 6,  range: 1.95, kb: 1.6, hs: 5,  lvl: 1, lunge: 2.6, swing: 'h',  arc: 1.15 },
+    p2: { wind: .07, act: .09, rec: .19, dmg: 6,  range: 1.95, kb: 1.6, hs: 5,  lvl: 1, lunge: 2.6, swing: 'hr', arc: 1.15 },
+    p3: { wind: .11, act: .10, rec: .32, dmg: 11, range: 2.15, kb: 5.5, hs: 15, lvl: 2, lunge: 3.6, swing: 'd',  arc: 0.8  }, // kombo bitirici
+    ph: { wind: .30, act: .12, rec: .38, dmg: 18, range: 2.35, kb: 7.5, hs: 12, lvl: 3, lunge: 5,   swing: 'v',  arc: 0.45 }, // ağır: SALDIR'a basılı tut
+    ps: { wind: .14, act: .12, rec: .36, dmg: 7,  range: 2.2,  kb: 6,   hs: 12, lvl: 2, lunge: 9,   swing: 'd',  arc: 0.75, stun: 0.9, guardBreak: true }, // Kalkan Darbesi
+    b1: { wind: .44, act: .10, rec: .38, dmg: 8,  range: 2.05, kb: 3,   hs: 6,  lvl: 1, lunge: 3.2, swing: 'h',  arc: 1.15 },
+    b2: { wind: .32, act: .10, rec: .48, dmg: 8,  range: 2.05, kb: 3,   hs: 6,  lvl: 1, lunge: 3.2, swing: 'hr', arc: 1.15 },
+    bh: { wind: .78, act: .14, rec: .62, dmg: 17, range: 2.7,  kb: 8,   hs: 12, lvl: 3, lunge: 7,   swing: 'v',  arc: 0.45 },
+    bs: { wind: .46, act: .12, rec: .50, dmg: 7,  range: 2.2,  kb: 6,   hs: 12, lvl: 2, lunge: 9,   swing: 'd',  arc: 0.75, stun: 0.8, guardBreak: true }
   },
+
+  // ---- Yön takibi (radyan/saniye) ----
+  // Karakter rakibe anında dönmez. Saldırı başlayınca dönüş yavaşlar,
+  // vuruş anında neredeyse kilitlenir: yana kayan rakip ıskalatılabilir.
+  turn: { free: 12, wind: 1.8, active: 0.5, other: 6 },
+
+  // ---- Kılıç çarpışması ----
+  // İki saldırı aynı anda buluşursa kılıçlar çarpışır, hasar olmaz.
+  clash: {
+    windGrace: 0.06,       // rakibin vuruşuna bu kadar kala gelen saldırı da çarpışır
+    hitstop: 10,
+    push: 4,
+    evenStagger: 0.3,      // eşit ağırlıkta ikisi de bu kadar sendeler
+    loserStagger: 0.6      // hafif saldırı ağıra çarparsa daha uzun sendeler
+  },
+
+  // ---- Yetenek: Kalkan Darbesi (Savaşçı Skill 1) ----
+  skill: { cooldown: 6 },
 
   // ---- Vuruş hissi ----
   hit: {
@@ -75,7 +98,9 @@ const TUNING = {
   // ---- Girdi ----
   input: {
     buffer: 0.15,          // belge: bir hareket bitmeden 0,15 sn önce basılan komut kaybolmaz
-    moveSpeed: 4.4
+    holdHeavy: 0.22,       // SALDIR bu kadar basılı tutulursa ağır saldırı olur
+    moveSpeed: 4.4,
+    whiffRec: 0.12         // ıskalanan saldırıya eklenen toparlanma (boşa sallamanın bedeli)
   },
 
   // ---- Geri dönüş (comeback) ----
@@ -90,7 +115,22 @@ const TUNING = {
     guardChance: 0.65,
     guardTime: 0.75,
     dodgeOnHeavy: 0.38,
-    dodgeOnLight: 0.15
+    dodgeOnLight: 0.15,
+    parryChance: 0.12,     // senin saldırını savuşturmayı deneme olasılığı
+    skillChance: 0.14,
+    skillCd: 7
+  },
+
+  // ---- Ulti ----
+  // Ulti kısa bir hazırlık hareketiyle başlar. Hazırlığın sonuna en fazla
+  // dodgeWindow kala kaçan usta oyuncu kurtulur; ulti boşa gider.
+  ult: {
+    wind: 0.45,
+    dodgeWindow: 0.13,
+    whiffStagger: 1.3,     // boşa giden ultiden sonra kullananın sendeleme süresi
+    range: 7.5,
+    botEvadeChance: 0.15,  // botun senin ultinden kaçma olasılığı (nadiren)
+    botUseChance: 0.5
   },
 
   // ---- Bitiriş sahnesi ----

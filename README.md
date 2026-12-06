@@ -28,8 +28,9 @@ Tek dosyalık sürüm (paylaşmak için): `python3 tools/build_single.py` → `d
 | Dokunmatik | Klavye | Ne yapar |
 |---|---|---|
 | Sol yarı | WASD / oklar | Hareket (dinamik joystick) |
-| SALDIR | J | 3'lü kombo, art arda bas |
-| AĞIR | K | Yavaş ama sert |
+| SALDIR (dokun) | J | 3'lü kombo, art arda dokun |
+| SALDIR (basılı tut) | K | Ağır saldırı: dar açı, sert |
+| KALKAN | E | Kalkan Darbesi: savunmayı ve savuşturmayı kırar, sersemletir (6 sn bekleme) |
 | KAÇ | Boşluk / L | Kaçış (3 hak, 1,5 sn'de bir dolar) |
 | SAVUŞ | O | Savuşturma (parry) |
 | ULTİ | U | Ulti, çubuk dolunca |
@@ -44,6 +45,11 @@ Tek dosyalık sürüm (paylaşmak için): `python3 tools/build_single.py` → `d
 - **Karşı saldırı:** +%25 hasar, en az 18 kare hitstop.
 - **Girdi tamponu:** 150 ms.
 - **Geri dönüş:** can %25 altındayken ulti 1,3 kat hızlı dolar (hasar artışı yok).
+- **Kılıç çarpışması:** iki saldırı aynı anda buluşursa hasar olmaz, ikisi de geri seker; hafif saldırı ağıra çarparsa daha uzun sendeler.
+- **Yön takibi ve isabet açısı:** karakterler rakibe anında dönmez; saldırı başlayınca dönüş yavaşlar. Yatay savuruş geniş, dikey/ağır saldırı dar açılıdır: yana kayarak ıskalatılabilir ("yandan sıyrıldın"). Iskalanan saldırının toparlanması uzar.
+- **Taş-kağıt-makas:** saldırı → savuşturmaya yenilir; savuşturma → Kalkan Darbesi'ne yenilir; Kalkan Darbesi → hazırlığında vurulursa karşı saldırı yer.
+- **Bot:** bazen savuşturur, Kalkan Darbesi ve ulti kullanır (mor uyarı = savuşturulamaz).
+- **Ulti kaçışı:** ulti 0,45 sn hazırlıkla başlar; vurmadan en fazla 130 ms önce kaçan kurtulur, kullanan 1,3 sn sendeler. Bot senin ultinden %15 olasılıkla kaçar.
 - **Bitiriş sahnesi:** son raundda alçak kamera, ağır çekim, sinema şeritleri, ZAFER.
 
 ## Değer ayarlama (tuning)

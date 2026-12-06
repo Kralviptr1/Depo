@@ -7,7 +7,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
  background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.22),rgba(255,255,255,.05) 62%,rgba(0,0,0,.25));border:2px solid rgba(230,180,80,.6);box-shadow:0 2px 10px rgba(0,0,0,.6)}
 .btn.on{transform:scale(.9);border-color:#fff}
 #atk{width:96px;height:96px;right:24px;bottom:26px;font-size:15px}
-#hvy{width:66px;height:66px;right:136px;bottom:18px}
+#skill{width:66px;height:66px;right:136px;bottom:18px}
 #dodge{width:70px;height:70px;right:128px;bottom:100px;border-color:rgba(127,220,255,.75)}
 #ult{width:68px;height:68px;right:40px;bottom:138px;border-color:rgba(255,200,90,.5)}
 #ult.ready{border-color:#ffd76a;animation:pulse .8s infinite alternate}
@@ -25,7 +25,9 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 .stats{font-size:14px;margin:6px 0 18px;line-height:1.7}
 .hidden{display:none}
 #parry{width:62px;height:62px;right:214px;bottom:70px;border-color:rgba(255,215,106,.75)}
-#parry.cd{opacity:.4}
+#parry.cd,#skill.cd{opacity:.45}
+#atk.charge{border-color:#ffae3a;box-shadow:0 0 24px #ff8a2a;transform:scale(.94)}
+#skill{border-color:rgba(197,140,255,.75)}
 #gear{position:fixed;z-index:12;top:30px;left:50%;transform:translateX(-50%);width:34px;height:34px;border-radius:50%;border:1px solid rgba(230,180,80,.6);background:rgba(0,0,0,.45);color:var(--txt);font-size:18px;line-height:1;padding:0;cursor:pointer}
 #settings{z-index:13}
 .card.set{max-height:100%;overflow-y:auto;text-align:left;-webkit-overflow-scrolling:touch;touch-action:pan-y}

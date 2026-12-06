@@ -16,7 +16,7 @@
 
 <div id="stick"></div>
 <div class="btn" id="atk">SALDIR<small>kombo</small></div>
-<div class="btn" id="hvy">AĞIR</div>
+<div class="btn" id="skill">KALKAN<small id="skillp">hazır</small></div>
 <div class="btn" id="dodge">KAÇ</div>
 <div class="btn" id="parry">SAVUŞ</div>
 <div class="btn" id="ult">ULTİ<small id="ultp">0%</small></div>
@@ -28,12 +28,14 @@
   <h2>DÖVÜŞ HİSSİ PROTOTİPİ · BOTA KARŞI</h2>
   <ul>
    <li>Sol taraf: <b>joystick</b> (başparmağını nereye koyarsan orada çıkar)</li>
-   <li><b>SALDIR</b>: art arda bas, 3'lü kombo · <b>AĞIR</b>: yavaş ama sert</li>
+   <li><b>SALDIR</b>: art arda dokun, 3'lü kombo · <b>basılı tut</b>: ağır saldırı (dar ama sert, yana kayarak kaçılabilir)</li>
+   <li><b>KALKAN</b>: Kalkan Darbesi. Savunmayı ve savuşturmayı kırar, rakibi sersemletir. 6 sn bekleme</li>
    <li>Bot <span style="color:#ff6a5a">kırmızı parlarsa</span> saldırı geliyor. Vurmadan hemen önce <b>KAÇ</b>: <b>mükemmel kaçış</b>, zaman yavaşlar. Biraz erken basarsan <b>kıl payı</b> kurtulursun</li>
    <li><b>SAVUŞ</b>: kılıç tam inerken bas, saldırıyı geri sektir. Boşa basarsan bir an savunmasız kalırsın</li>
    <li>Mükemmel kaçış ve savuşturmadan sonraki ilk vuruşun <b>KARŞI SALDIRI</b> olur</li>
+   <li>İkiniz aynı anda vurursanız <b>kılıçlar çarpışır</b>. Bot da savuşturabilir; <span style="color:#c58cff">mor</span> uyarı = kalkan darbesi, savuşturulamaz, kaç</li>
    <li>Durmadan saldırırsan bot <b style="color:#ffd76a">SAVUNMA</b>'ya geçer. Altın halkayı görünce vurma</li>
-   <li>ULTİ dolunca bas. 2 raund alan kazanır. ⚙ ayarlar</li>
+   <li>ULTİ dolunca bas. Ultiden de kaçılabilir: vurmadan hemen önce KAÇ (çok dar zaman). 2 raund alan kazanır. ⚙ ayarlar</li>
   </ul>
   <div><button class="go" id="goBtn">BAŞLA</button></div>
   <div class="note" id="orient">Telefonu yatay tutarsan daha iyi görünür. Ses açık olsun.</div>
