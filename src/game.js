@@ -156,11 +156,12 @@ function resolveHit(A,D,a,force){
   return;
  }
  D.hitsTaken=(G.time-(D.lastHitT||-9)<1.2?(D.hitsTaken||0):0)+1;D.lastHitT=G.time;
+ {const sd=SWING_SIDE[a.swing]||0;D.hitSide=sd*(D.isP?-1:1);D.hitV=a.swing==='v'||a.lvl>=3;D.hitAmp=0.16+a.lvl*0.07;D.hitT0=G.time;}
  const counter=!force&&((D.state==='atk'&&D.atk&&D.atk.phase==='wind')||(A.isP&&A.counterWin>0)||D.state==='stagger');
  const dmg=Math.round(a.dmg*(counter?T.hit.counterMult:1));
  D.hp=Math.max(0,D.hp-dmg);
  if(D.state!=='ult'){D.state='hurt';D.t=0;D.atk=null;D.buf=null;D.stun=0.22+a.lvl*0.12+(counter?0.22:0);if(a.stun){D.state='stagger';D.stagDur=a.stun;}
-  if(a.lvl>=3&&D.hp>0&&(!force||a.knock)){D.state='down';D.t=0;D.downSide=(Math.random()<0.5?1:-1);D.inv=T.hit.downTime+T.hit.wakeInv;SFX.thud();}}
+  if(a.lvl>=3&&D.hp>0&&(!force||a.knock)){D.state='down';D.t=0;D.downSide=D.hitSide||(Math.random()<0.5?1:-1);D.inv=T.hit.downTime+T.hit.wakeInv;SFX.thud();}}
  const dx=D.x-A.x,dz=D.z-A.z,dd=Math.hypot(dx,dz)||1;
  D.vx+=dx/dd*a.kb;D.vz+=dz/dd*a.kb;
  G.hitstop=Math.max(G.hitstop,(force?a.hs:Math.min(T.hit.maxHitstop,counter?Math.max(a.hs,T.hit.counterHitstop):a.hs))/60);
@@ -212,6 +213,8 @@ function parrySuccess(A,D){
 function dust(x,z,n){if(LOWFX)n=Math.ceil(n/2);for(let i=0;i<n;i++){const a=Math.random()*7;G.parts.push({type:'dust',x:x+Math.cos(a)*0.2,y:0.08,z:z+Math.sin(a)*0.2,vx:Math.cos(a)*rnd(0.6,1.6),vy:rnd(0.2,0.6),vz:Math.sin(a)*rnd(0.6,1.6),t:0,life:rnd(0.35,0.6)});}}
 function speedLines(x,y,z,col){const ang=[];for(let i=0;i<22;i++)ang.push(Math.random()*Math.PI*2);G.lines.push({x,y,z,col,ang,t:0,life:0.22});}
 function inArc(F,O,a){return Math.abs(angDiff(Math.atan2(O.z-F.z,O.x-F.x),F.face))<=(a.arc||1);}
+// Savuruşun ekrandaki yönü (saldıran arkadan görülüyorsa): -1 sağdan sola, +1 soldan sağa, 0 dikey
+const SWING_SIDE={h:-1,hr:1,d:1,v:0};
 function recoil(F,ux,uz,st){F.state='stagger';F.t=0;F.stagDur=st;F.atk=null;F.buf=null;F.vx+=ux*T.clash.push;F.vz+=uz*T.clash.push;}
 function clash(F,O){
  const a=F.atk,b=O.atk;a.hit=true;b.hit=true;
@@ -221,6 +224,7 @@ function clash(F,O){
  burst(mx,1.3,mz,0,0,26,'#fff2c0');ringFx(mx,mz,'#fff2c0');hitFx(mx,1.35,mz,2+Math.min(2,n-1),'#fff2c0',n>=2);
  const C=T.clash,lf=a.lvl,lo=b.lvl;
  recoil(F,ux,uz,lf<lo?C.loserStagger:C.evenStagger);recoil(O,-ux,-uz,lo<lf?C.loserStagger:C.evenStagger);
+ F.lockT=O.lockT=G.hitstop;F.lockMax=O.lockMax=G.hitstop;
  G.stats.clashes++;G.combo=0;G.cheer=0.6;
  const pl=F.isP?lf:lo,bl=F.isP?lo:lf;
  if(n>=T.clash.finaleAt){
@@ -406,7 +410,7 @@ function updUlt(F,O){
  if(F.t>1.0){F.state='idle';F.t=0;cam.distT=5.6;}
 }
 function ko(A,D){
- D.dead=true;D.state='dead';D.t=0;D.vx*=2.2;D.vz*=2.2;D.deadSide=Math.random()<0.5?1:-1;
+ D.dead=true;D.state='dead';D.t=0;D.vx*=2.2;D.vz*=2.2;D.deadSide=D.hitSide||(Math.random()<0.5?1:-1);
  if(A.isP)G.pw++;else G.bw++;
  const fin=G.pw>=2||G.bw>=2;G.killcam=fin;G.kcMsg=false;
  G.phase='ko';G.koT=fin?T.finish.killcamTime:T.finish.koTime;
@@ -552,6 +556,7 @@ function drawWorld(){
 /* ---------- ÇİZİM: KARAKTER ---------- */
 function swordAng(F,tt){
  if(tt===undefined)tt=F.t;const rest=0.95;let a=rest;const s=F.state;
+ if(F.lockT>0)return -1.3+Math.sin(G.time*70)*0.03; // çarpışma: kılıçlar havada kilitlenir, titrer
  if(s==='atk'&&F.atk){
   const A=F.atk;let w0,e;
   if(A.swing==='v'){w0=-2.5;e=1.35;}else if(A.swing==='hr'){w0=-Math.PI-0.2;e=0.35;}else if(A.swing==='d'){w0=-1.95;e=1.2;}else{w0=0.25;e=-Math.PI-0.35;}
@@ -631,15 +636,23 @@ function drawFighter(F,pal,alpha,px,pz){
  if(!pal.mono&&alpha>=1){ctx.save();ctx.translate(X,Y);ctx.scale(1,0.27);const sg=ctx.createRadialGradient(0,0,0,0,0,0.62*k);sg.addColorStop(0,'rgba(0,0,0,.6)');sg.addColorStop(0.6,'rgba(0,0,0,.3)');sg.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=sg;ctx.beginPath();ctx.arc(0,0,0.62*k,0,7);ctx.fill();ctx.restore();}
  ctx.save();ctx.globalAlpha=alpha;ctx.translate(X,Y);
  let rot=F.lean;
- if(F.state==='hurt')rot+=Math.sin(F.t*40)*0.04;
+ // vuruşa göre yönlü tepki: darbe hangi yönden geldiyse o yöne savrulur, sonra toparlanır
+ const ht=G.time-(F.hitT0||-9);
+ if(ht<0.7&&F.state!=='dead'&&F.state!=='down'){const env=Math.exp(-ht*5)*Math.min(1,ht*30+0.3);rot+=(F.hitSide||0)*(F.hitAmp||0.2)*env;}
+ if(F.state==='hurt')rot+=Math.sin(F.t*40)*0.025;
+ // saldırıda ağırlık: hazırlıkta savuruşun başladığı yana yüklenir, vuruşta öbür yana devrilir
+ if(F.state==='atk'&&F.atk){const A=F.atk,sd=(SWING_SIDE[A.swing]||0)*(F.isP?1:-1),amp=A.lvl>=3?0.12:0.07;
+  if(F.t<A.wind)rot+=-sd*amp*(F.t/A.wind);else if(F.t<A.wind+A.act)rot+=lerp(-sd*amp,sd*amp*1.2,(F.t-A.wind)/A.act);else rot+=sd*amp*1.2*Math.max(0,1-(F.t-A.wind-A.act)/A.rec);}
  if(F.state==='stagger')rot+=Math.sin(F.t*9)*0.12;
- if(F.state==='dead')rot=(F.deadSide||1)*Math.min(1.45,F.t*4.5);
+ if(F.state==='dead')rot=(F.deadSide||F.hitSide||1)*Math.min(1.45,F.t*4.5);
  if(F.state==='down'){const up=T.hit.downTime-0.28;rot=(F.downSide||1)*(F.t<up?Math.min(1.4,F.t*7):1.4*Math.max(0,(T.hit.downTime-F.t)/0.28));}
  ctx.rotate(rot);
  const lw=Math.max(1.2,0.03*k);ctx.lineJoin='round';ctx.lineCap='round';
  const idle=F.state==='idle'||F.state==='move';
  const bob=idle?Math.sin(G.time*3.2+(F.isP?0:1.3))*0.018:0,breathe=idle?Math.sin(G.time*2.2+(F.isP?0:1))*0.01:0;
  let crouch=0;if(F.state==='hurt')crouch=0.1;else if(F.state==='dodge')crouch=0.17;else if(F.state==='atk'&&F.atk)crouch=F.t<F.atk.wind?0.08:F.t<F.atk.wind+F.atk.act?0.03:0.06;else if(F.state==='stagger')crouch=0.12;else if(F.state==='ultwind')crouch=0.14;
+ if(F.state==='atk'&&F.atk&&F.atk.lvl>=3&&F.t<F.atk.wind)crouch=0.08+0.1*(F.t/F.atk.wind); // ağır vuruşta çömelip yay gibi gerilir
+ {const ht=G.time-(F.hitT0||-9);if(F.hitV&&ht<0.5&&F.state!=='dead')crouch+=0.14*Math.exp(-ht*6);} // dikey darbede dizler bükülür
  const hipY=-(0.95-crouch+bob)*k,shY=-(1.45-crouch*1.15+bob+breathe)*k,headY=-(1.69-crouch*1.15+bob+breathe)*k;
  const moving=Math.hypot(F.mvx,F.mvz)>0.3,sw=moving?Math.sin(F.walk*3):0;
  const sway=Math.sin(G.time*2.6+(F.isP?0:2))*0.05+F.lean*-1.2+(moving?Math.sin(F.walk*3)*0.05:0)+(F.state==='dodge'?0.28*-Math.sign(F.lean||1):0);
@@ -662,7 +675,7 @@ function drawFighter(F,pal,alpha,px,pz){
   ctx.strokeStyle=pal.ink;ctx.lineWidth=lw;ctx.stroke(cp);
  }
  let swordFront=true;
- if(back){const A=F.atk;if(F.state==='atk'&&A){const e=A.wind+A.act+A.rec*0.55;swordFront=!(F.t>=A.wind*0.75&&F.t<e);}else if(F.state==='ult')swordFront=false;}
+ if(back){const A=F.atk;if(F.state==='atk'&&A){const e=A.wind+A.act+A.rec*0.55;swordFront=!(F.t>=A.wind*0.75&&F.t<e);}else if(F.state==='ult')swordFront=false;if(F.lockT>0)swordFront=false;}
  if(!swordFront)swordArm();
  if(!back)cape(true);
  // ---- bacaklar
@@ -742,7 +755,7 @@ function drawFighter(F,pal,alpha,px,pz){
   let a=swordAng(F);if(!back)a=Math.PI-a;
   let prevA;if(F.state==='atk'&&F.atk&&F.t>=F.atk.wind&&F.t<F.atk.wind+F.atk.act+0.04){prevA=swordAng(F,Math.max(F.atk.wind,F.t-0.09));if(!back)prevA=Math.PI-prevA;}
   else if(F.state==='ult'){prevA=a+0.9*(back?1:-1);}
-  const flat=(F.state==='atk'&&F.atk&&(F.atk.swing==='h'||F.atk.swing==='hr'))||F.state==='ult';
+  const flat=(F.state==='atk'&&F.atk&&(F.atk.swing==='h'||F.atk.swing==='hr'))||F.state==='ult'||F.lockT>0;
   const sx=hs*0.27*k+tw,sy=shY+0.06*k;
   let hx2,hy2,fs=1;
   if(flat){hx2=sx*0.35+Math.cos(a)*0.5*k;hy2=sy+0.12*k+Math.sin(a)*0.5*k*0.35;fs=0.55+0.45*Math.abs(Math.cos(a));}
@@ -985,6 +998,7 @@ function update(dt,rdt,pdt){
  for(const t of G.trails)t.t+=pdt;G.trails=G.trails.filter(t=>t.t<t.life);
  for(const n of G.nums)n.t+=rdt;G.nums=G.nums.filter(n=>n.t<0.9);
  for(const l of G.lines)l.t+=rdt;G.lines=G.lines.filter(l=>l.t<l.life);
+ for(const F of [P,B])if(F.lockT>0)F.lockT-=rdt;
  for(const g of G.ghosts)g.t+=pdt;G.ghosts=G.ghosts.filter(g=>g.t<g.life);
 }
 function render(rdt){

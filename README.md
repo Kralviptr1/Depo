@@ -75,6 +75,11 @@ Süreler saniye, `hs` değerleri 60 FPS karesidir.
   karşı saldırı ve ulti sırasında kılıç parlar.
 - **Vuruş anları:** yıldız patlaması, vurulanın üstünde kesik izi, çift katmanlı kıvılcımlar,
   eğimli hasar sayıları (KARŞI / AĞIR etiketi). Kılıç izleri incelen hilal biçiminde süpürülür.
+- **Animasyon gerçekçiliği:** darbe hangi yönden geldiyse karakter o yöne savrulup toparlanır; dikey ve
+  ağır darbede dizler bükülür; yere düşüş ve ölüm darbenin yönüne olur. Saldırıda ağırlık aktarımı: hazırlıkta
+  savuruşun başladığı yana yüklenir, vuruşta öbür yana devrilir; ağır saldırıda çömelip gerilir.
+  Kılıç çarpışmasında iki kılıç havada kilitlenip titrer, sonra ikisi de geri seker.
+  Arkadan görülen oyuncunun savuruşu gövdenin önünden (kameradan uzakta) geçer.
 - **Arena:** ortada sıcak ışık, meşalelerin altında ışık havuzları, havada süzülen toz, kenar karartması.
 - **Arayüz:** eğimli can çubukları ve isim plakaları, kalkan biçimli süre rozeti, ikonlu butonlar,
   Cinzel (başlıklar) ve Rajdhani (arayüz) yazı tipleri; yazı tipi yüklenemezse sistem yazı tipi kullanılır.
