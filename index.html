@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>WarriorsArena</title>
+<meta name="description" content="WarriorsArena dövüş hissi prototipi: bota karşı 1v1 kılıç dövüşü.">
+<meta name="theme-color" content="#0b0a10">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="stick"></div>
+<div class="btn" id="atk">SALDIR<small>kombo</small></div>
+<div class="btn" id="hvy">AĞIR</div>
+<div class="btn" id="dodge">KAÇ</div>
+<div class="btn" id="parry">SAVUŞ</div>
+<div class="btn" id="ult">ULTİ<small id="ultp">0%</small></div>
+<button id="gear" aria-label="Ayarlar">⚙</button>
+
+<div class="ov" id="start">
+ <div class="card">
+  <h1>WARRIORSARENA</h1>
+  <h2>DÖVÜŞ HİSSİ PROTOTİPİ · BOTA KARŞI</h2>
+  <ul>
+   <li>Sol taraf: <b>joystick</b> (başparmağını nereye koyarsan orada çıkar)</li>
+   <li><b>SALDIR</b>: art arda bas, 3'lü kombo · <b>AĞIR</b>: yavaş ama sert</li>
+   <li>Bot <span style="color:#ff6a5a">kırmızı parlarsa</span> saldırı geliyor. Vurmadan hemen önce <b>KAÇ</b>: <b>mükemmel kaçış</b>, zaman yavaşlar. Biraz erken basarsan <b>kıl payı</b> kurtulursun</li>
+   <li><b>SAVUŞ</b>: kılıç tam inerken bas, saldırıyı geri sektir. Boşa basarsan bir an savunmasız kalırsın</li>
+   <li>Mükemmel kaçış ve savuşturmadan sonraki ilk vuruşun <b>KARŞI SALDIRI</b> olur</li>
+   <li>Durmadan saldırırsan bot <b style="color:#ffd76a">SAVUNMA</b>'ya geçer. Altın halkayı görünce vurma</li>
+   <li>ULTİ dolunca bas. 2 raund alan kazanır. ⚙ ayarlar</li>
+  </ul>
+  <div><button class="go" id="goBtn">BAŞLA</button></div>
+  <div class="note" id="orient">Telefonu yatay tutarsan daha iyi görünür. Ses açık olsun.</div>
+ </div>
+</div>
+<div class="ov hidden" id="end">
+ <div class="card">
+  <h1 id="endTitle">ZAFER</h1>
+  <div class="stats" id="endStats"></div>
+  <button class="go" id="againBtn">TEKRAR</button>
+ </div>
+</div>
+<div class="ov hidden" id="settings">
+ <div class="card set">
+  <h1>AYARLAR</h1>
+  <div id="setOpts"></div>
+  <h3>DÖVÜŞ HİSSİ DEĞERLERİ (TEST)</h3>
+  <div id="setSliders"></div>
+  <div class="brow"><button class="go2" id="copyBtn">Değerleri kopyala</button><button class="go2" id="resetBtn">Varsayılana dön</button></div>
+  <div class="center"><button class="go" id="closeSet">DEVAM</button></div>
+ </div>
+</div>
+
+<script src="src/tuning.js"></script>
+<script src="src/game.js"></script>
+<script>
+if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
+</script>
+</body>
+</html>

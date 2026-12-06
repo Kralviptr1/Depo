@@ -1,0 +1,74 @@
+# WarriorsArena — Dövüş Hissi Prototipi
+
+Telefonda oynanan 1v1 kılıç dövüşü oyununun **his prototipi**: bota karşı.
+Tasarım belgesindeki 2. aşamanın ("His prototipi") web sürümü. Amaç, vuruş,
+kaçış ve kamera hissini Unity'ye geçmeden önce telefonda test edip doğru
+değerleri bulmak.
+
+**Kapı (geçiş kriteri):** Grafik olmadan bile 10 kişiden çoğu "vuruş güzel
+hissettiriyor" diyor.
+
+## Çalıştırma
+
+Kurulum gerekmez. Statik dosyalar:
+
+```bash
+python3 -m http.server 8000   # sonra http://localhost:8000
+```
+
+Tek dosyalık sürüm (paylaşmak için): `python3 tools/build_single.py` → `dist/warriorsarena.html`
+
+## Yayınlama ve Android
+
+- **Netlify:** depoyu Netlify'a bağla (ayarlar `netlify.toml` içinde, derleme adımı yok).
+- **APK / Google Play:** yayınlanan adresi PWABuilder'a ver (manifest + ikonlar + service worker hazır).
+
+## Kontroller
+
+| Dokunmatik | Klavye | Ne yapar |
+|---|---|---|
+| Sol yarı | WASD / oklar | Hareket (dinamik joystick) |
+| SALDIR | J | 3'lü kombo, art arda bas |
+| AĞIR | K | Yavaş ama sert |
+| KAÇ | Boşluk / L | Kaçış (3 hak, 1,5 sn'de bir dolar) |
+| SAVUŞ | O | Savuşturma (parry) |
+| ULTİ | U | Ulti, çubuk dolunca |
+| ⚙ | Esc | Ayarlar / duraklat |
+
+## Mekanikler
+
+- **Üç kaçış seviyesi:** saldırı aktif olmadan ≤120 ms önce *mükemmel* (yavaşlama + karşı saldırı penceresi),
+  ≤250 ms önce *kıl payı* (ıslık sesi, kamera savrulması), daha erken *normal*.
+- **Azalan ödül:** 5 sn içinde tekrarlanan mükemmel kaçışta yavaşlama ve pencere kısalır.
+- **Savuşturma:** 150 ms pencere; boşa basılırsa 350 ms savunmasız.
+- **Karşı saldırı:** +%25 hasar, en az 18 kare hitstop.
+- **Girdi tamponu:** 150 ms.
+- **Geri dönüş:** can %25 altındayken ulti 1,3 kat hızlı dolar (hasar artışı yok).
+- **Bitiriş sahnesi:** son raundda alçak kamera, ağır çekim, sinema şeritleri, ZAFER.
+
+## Değer ayarlama (tuning)
+
+Bütün sayılar `src/tuning.js` içinde. Oyunda ⚙ → *Dövüş hissi değerleri* kaydırıcılarıyla
+telefonda canlı değiştirilebilir (tarayıcıda saklanır). *Geliştirici bilgisi* açılınca FPS ve son
+kaçışın kaç ms önce basıldığı görünür. *Değerleri kopyala* bütün ayarları JSON olarak verir.
+
+**Unity'ye geçiş:** `TUNING` nesnesi birebir bir ScriptableObject'e (`CombatTuning`) dönüşür.
+Süreler saniye, `hs` değerleri 60 FPS karesidir.
+
+## Performans
+
+- Ekran çözünürlüğü en fazla 2x.
+- **Otomatik grafik:** dövüş sırasında 3 saniye üst üste 48 FPS altı ölçülürse düşük grafiğe geçer
+  (1x çözünürlük, sade meşaleler, az seyirci).
+- Uygulama arka plana alınınca oyun duraklar.
+
+## Dosyalar
+
+```
+index.html            sayfa ve arayüz
+src/tuning.js         bütün dövüş değerleri (tek kaynak)
+src/game.js           oyun döngüsü, dövüş, bot, kamera, çizim, ses
+src/style.css         butonlar ve menüler
+sw.js, manifest.webmanifest, icons/   PWA (çevrimdışı + kurulabilir)
+tools/                ikon üretici, tek dosya derleyici
+```
